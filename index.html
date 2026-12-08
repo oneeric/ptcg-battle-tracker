@@ -9,18 +9,26 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="PTCG 對戰" />
-    <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest?v=6" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=6" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png?v=6" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=6" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=6" />
     <title>PTCG Battle Tracker</title>
     <script>
-      // Mark home-screen (standalone) launches so CSS can size the root to the full screen
-      if (window.navigator.standalone || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)) {
-        document.documentElement.classList.add('is-standalone');
-      }
+      // Mark home-screen (standalone) launches and size the app to the physical screen before first paint
+      (function () {
+        var sa = window.navigator.standalone || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+        var h = Math.max(window.innerHeight, window.visualViewport ? window.visualViewport.height : 0);
+        if (sa) {
+          document.documentElement.classList.add('is-standalone');
+          h = Math.max(h, Math.max(screen.width, screen.height));
+        }
+        document.documentElement.style.setProperty('--app-h', Math.round(h) + 'px');
+      })();
     </script>
-    <script type="module" crossorigin src="./assets/index-D5sWmBz6.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CkzczeW0.css">
+    <script type="module" crossorigin src="./assets/index-Bx-DVkT1.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-SuIzgpQ8.css">
   </head>
   <body style="background-color: #07090d">
     <div id="root"></div>
